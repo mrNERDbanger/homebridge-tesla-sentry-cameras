@@ -1,0 +1,94 @@
+{
+  "pluginAlias": "TeslaSentryCameras",
+  "pluginType": "platform",
+  "singular": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "Tesla Sentry Cameras",
+        "required": true
+      },
+      "clientId": {
+        "title": "Client ID",
+        "type": "string",
+        "required": true,
+        "description": "Your Tesla Developer API Client ID"
+      },
+      "clientSecret": {
+        "title": "Client Secret",
+        "type": "string",
+        "required": true,
+        "description": "Your Tesla Developer API Client Secret"
+      },
+      "refreshToken": {
+        "title": "Refresh Token",
+        "type": "string",
+        "required": true,
+        "description": "Your Tesla API Refresh Token"
+      },
+      "region": {
+        "title": "Region",
+        "type": "string",
+        "default": "na",
+        "oneOf": [
+          { "title": "North America", "enum": ["na"] },
+          { "title": "Europe", "enum": ["eu"] },
+          { "title": "Asia Pacific", "enum": ["apac"] }
+        ],
+        "description": "Your Tesla account region"
+      },
+      "wakeOnView": {
+        "title": "Wake Vehicle on View",
+        "type": "boolean",
+        "default": true,
+        "description": "Automatically wake the vehicle when viewing cameras"
+      },
+      "cameraQuality": {
+        "title": "Camera Quality",
+        "type": "string",
+        "default": "high",
+        "oneOf": [
+          { "title": "High (1080p)", "enum": ["high"] },
+          { "title": "Medium (720p)", "enum": ["medium"] },
+          { "title": "Low (480p)", "enum": ["low"] }
+        ],
+        "description": "Default camera stream quality"
+      },
+      "enableMotionAlerts": {
+        "title": "Enable Motion Alerts",
+        "type": "boolean",
+        "default": false,
+        "description": "Enable motion detection alerts from Sentry Mode events"
+      }
+    }
+  },
+  "layout": [
+    {
+      "type": "fieldset",
+      "title": "Tesla API Configuration",
+      "expandable": false,
+      "expanded": true,
+      "items": [
+        "name",
+        "clientId",
+        "clientSecret",
+        "refreshToken",
+        "region"
+      ]
+    },
+    {
+      "type": "fieldset",
+      "title": "Camera Settings",
+      "expandable": true,
+      "expanded": false,
+      "items": [
+        "wakeOnView",
+        "cameraQuality",
+        "enableMotionAlerts"
+      ]
+    }
+  ]
+}
